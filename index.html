@@ -12,27 +12,28 @@
   <!-- Navegación -->
 <nav class="sticky top-0 z-10 border-b border-slate-blue/30 bg-ink/80 backdrop-blur-md">
   <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-    <a href="#" class="text-lg font-bold tracking-tight text-eggshell">
+    <a href="#" class="text-lg font-bold tracking-tight text-eggshell" id="btn-inicio">
       /Ifrancolabs/<span class="text-denim">.</span>
     </a>
     <div class="flex gap-6 text-sm font-medium text-denim">
       <a href="#proyectos" class="transition hover:text-eggshell">Proyectos</a>
       <a href="#skills" class="transition hover:text-eggshell">Skills</a>
-      <a href="#sobre-mi" class="transition hover:text-eggshell">Sobre mí</a>
+      <a href="#sobre-mi" class="transition hover:text-eggshell" id="btn-sobre-mi">Sobre mí</a>
     </div>
   </div>
+
 </nav>
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
     <div class="absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-denim/15 blur-3xl"></div>
   </div>
-  <header class="mx-auto flex min-h-screen max-w-9xl flex-col items-center justify-center px-6 py-16 text-center">
-    <h1 class="animate-fade-up text-5xl font-extrabold tracking-tight text-eggshell sm:text-9xl lg:text-8xl">
+  <header class="vista vista-visible mx-auto flex min-h-screen max-w-9xl flex-col items-center justify-center px-6 py-16 text-center" id="vista-inicio">
+    <h1 class="animate-fade-up text-5xl font-extrabold tracking-tight text-eggshell sm:text-9xl lg:text-8xl" >
       GIMENEZ FRANCO
     </h1>
-    <p class="animate-fade-up mt-4 text-xl font-bold tracking-widest text-denim [animation-delay:150ms] sm:text-2xl">
+    <p class="animate-fade-up mt-4 text-xl font-bold tracking-widest text-denim [animation-delay:150ms] sm:text-2xl" >
       MI PORTFOLIO
     </p>
-    <div class="flex flex-wrap gap-3 text-center mt-8 justify-center">
+    <div class="flex flex-wrap gap-3 text-center mt-8 justify-center" >
   <!-- LinkedIn -->
   <a 
     href="https://www.linkedin.com/in/franco-gimenez-2384692a6/" 
@@ -73,7 +74,26 @@
   </a>
 </div>
   </header>
+<!-- Sobre mí (inicia oculto) -->
+<section
+  id="vista-sobre-mi"
+  class="vista vista-oculta mx-auto hidden min-h-[75vh] max-w-3xl flex-col items-center justify-center px-6 py-16 text-center"
+>
+  <h2 class="text-4xl font-extrabold tracking-tight text-eggshell sm:text-5xl">
+    Sobre mí
+  </h2>
 
+  <p class="mt-6 text-base leading-relaxed text-eggshell/80 sm:text-lg">
+    Soy Franco Gimenez, estudiante de programación y desarrollo de software en Buenos Aires. Trabajo con tecnologías como C#, JavaScript, TypeScript, HTML, CSS y Tailwind, enfocándome en seguir creciendo como desarrollador Full Stack mientras construyo proyectos reales.
+  </p>
+
+  <button
+    id="btn-volver"
+    class="mt-8 inline-flex items-center justify-center gap-2 rounded-lg border border-slate-blue bg-space px-5 py-2.5 text-sm font-medium text-eggshell transition duration-200 hover:-translate-y-0.5 hover:border-denim hover:bg-slate-blue active:scale-95"
+  >
+    ← Volver al inicio
+  </button>
+</section>
   <script type="module" src="/src/main.js"></script>
 </body>
 
