@@ -7,7 +7,7 @@ const btnInicio = document.getElementById('btn-inicio');
 
 function actualizarVistas() {
   const scrollActual = window.scrollY;
-  const umbral = window.innerHeight * 0.35; // punto donde hace el cambio
+  const umbral = 80; // punto donde hace el cambio
 
   if (scrollActual > umbral) {
     vistaInicio.classList.remove('vista-visible');
