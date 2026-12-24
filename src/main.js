@@ -1,38 +1,39 @@
 import './style.css'
+
 const vistaInicio = document.getElementById('vista-inicio');
 const vistaSobreMi = document.getElementById('vista-sobre-mi');
 const btnSobreMi = document.getElementById('btn-sobre-mi');
 const btnInicio = document.getElementById('btn-inicio');
-const btnVolver = document.getElementById('btn-volver');
 
-function cambiarVista(actual, siguiente) {
-  if (actual.classList.contains('hidden')) return;
+function actualizarVistas() {
+  const scrollActual = window.scrollY;
+  const umbral = window.innerHeight * 0.35; // punto donde hace el cambio
 
-  // 1. Anima la salida de la vista actual
-  actual.classList.remove('vista-visible');
-  actual.classList.add('vista-oculta');
+  if (scrollActual > umbral) {
+    vistaInicio.classList.remove('vista-visible');
+    vistaInicio.classList.add('vista-oculta');
 
-  // 2. Espera a que termine la transición (350ms) para cambiarlas
-  setTimeout(() => {
-    actual.classList.add('hidden');
-    siguiente.classList.remove('hidden');
+    vistaSobreMi.classList.remove('vista-oculta');
+    vistaSobreMi.classList.add('vista-visible');
+  } else {
+    vistaInicio.classList.remove('vista-oculta');
+    vistaInicio.classList.add('vista-visible');
 
-    // Pequeño respiro para que el navegador aplique la animación de entrada
-    requestAnimationFrame(() => {
-      siguiente.classList.remove('vista-oculta');
-      siguiente.classList.add('vista-visible');
-    });
-  }, 350);
+    vistaSobreMi.classList.remove('vista-visible');
+    vistaSobreMi.classList.add('vista-oculta');
+  }
 }
 
+window.addEventListener('scroll', actualizarVistas);
+actualizarVistas();
+
+// Navegación suave desde los botones del nav
 btnSobreMi?.addEventListener('click', (e) => {
   e.preventDefault();
-  cambiarVista(vistaInicio, vistaSobreMi);
+  vistaSobreMi.scrollIntoView({ behavior: 'smooth' });
 });
 
-[btnInicio, btnVolver].forEach((btn) => {
-  btn?.addEventListener('click', (e) => {
-    e.preventDefault();
-    cambiarVista(vistaSobreMi, vistaInicio);
-  });
+btnInicio?.addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
